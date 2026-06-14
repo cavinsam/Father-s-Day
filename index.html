@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Father's Day — Mr. Carrel Patrick</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="mainNav">
+  <span class="nav-logo">For Dad 🧡</span>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')"    class="active"  id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('letter')"             id="nav-letter">Letter</a></li>
+    <li><a href="#" onclick="showPage('photos')"             id="nav-photos">Memories</a></li>
+    <li><a href="#" onclick="showPage('timeline')"           id="nav-timeline">Journey</a></li>
+    <li><a href="#" onclick="showPage('closing')"            id="nav-closing">Love</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PAGE 1 — HOME / HERO
+══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero-page">
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <div class="hero-badge">Happy Father's Day 🎉</div>
+
+    <h1 class="hero-title display">
+      To the man<br>who means<br>everything!
+    </h1>
+
+    <p class="hero-sub"><b>A small tribute for a larger-than-life person</b></p>
+
+    <!-- ✏️ EDIT: Dad's name -->
+    <div class="hero-name display"><strong> Carrel Patrick</strong></div>
+
+    <!-- Navigation cards -->
+    <div class="hero-nav-cards">
+      <button class="nav-card" onclick="showPage('letter')">
+        <span class="card-icon">💌</span> Read the Letter
+      </button>
+      <button class="nav-card" onclick="showPage('photos')">
+        <span class="card-icon">📸</span> Our Memories
+      </button>
+      <button class="nav-card" onclick="showPage('timeline')">
+        <span class="card-icon">🌿</span> His Journey
+      </button>
+      <button class="nav-card" onclick="showPage('closing')">
+        <span class="card-icon">❤️</span> With Love
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — LETTER
+══════════════════════════════════════ -->
+<div class="page" id="page-letter">
+  <div class="letter-page">
+
+    <div class="letter-hero">
+      <span class="label-tag centered">from the heart</span>
+      <h2 class="section-heading">A Letter to You, Dad</h2>
+      <span class="label-tag centered">❤️</span>
+    </div>
+
+    <div class="letter-body-wrap">
+      <div class="letter-card fade-in">
+        <div class="letter-content">
+          <!-- ✏️ EDIT: Replace with your personal letter -->
+          <p>Dad, there are no words grand enough to capture what you mean to us. Every lesson you taught, every sacrifice you made, every time you believed in us when we doubted ourselves — those moments have shaped who we are today.</p>
+          <p>You are our first hero, our loudest cheerleader, and our safest place in the world. The way you carry your love for this family quietly, steadily, and without ever asking for anything in return — that is the most beautiful thing we have ever witnessed.</p>
+          <p>Today, we just want you to know that every single thing you have done has mattered. We see it. We feel it. And we are endlessly grateful for you.</p>
+          <p>We love you more than any page can hold. Happy Father's Day. 🧡</p>
+        </div>
+        <!-- ✏️ EDIT: Your name -->
+        <div class="letter-sign">— With all our love, Family ❤️</div>
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;">
+        <button class="nav-card" style="margin:auto;" onclick="showPage('photos')">
+          <span class="card-icon">📸</span> See Our Memories →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — PHOTOS
+══════════════════════════════════════ -->
+<div class="page" id="page-photos">
+  <div class="photos-page">
+
+    <div class="photos-hero">
+      <span class="label-tag centered">Our Moments</span>
+      <h2 class="section-heading">Memories We've Made</h2>
+      <span class="label-tag centered">❤️</span>
+    </div>
+
+    <div class="photos-body-wrap">
+      <div class="photo-grid" id="photoGrid"></div>
+
+      <div style="text-align:center; margin-top:3rem;">
+        <button class="nav-card" style="margin:auto;" onclick="showPage('timeline')">
+          <span class="card-icon">🌿</span> See His Journey →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 4 — TIMELINE
+══════════════════════════════════════ -->
+<div class="page" id="page-timeline">
+  <div class="timeline-page">
+
+    <div class="timeline-hero">
+      <span class="label-tag centered">his journey</span>
+      <h2 class="section-heading">Dad's Life Story</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="timeline-body-wrap">
+      <div class="timeline" id="timeline"></div>
+
+      <div style="text-align:center; margin-top:3.5rem;">
+        <button class="nav-card" style="margin:auto;" onclick="showPage('closing')">
+          <span class="card-icon">❤️</span> A Final Message →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 5 — CLOSING
+══════════════════════════════════════ -->
+<div class="page" id="page-closing">
+  <div class="closing-page">
+    <div class="closing-inner">
+      <h2>Always My Hero 🌟</h2>
+      <p>No matter where life takes me, I carry your strength, your values, and your love with me — everywhere, always.</p>
+      <p>Thank you for being you, Dad. Today and every day.</p>
+
+      <!-- ✏️ EDIT: Your name & Dad's name -->
+      <div class="closing-from">With love, Children → Mr. Carrel Patrick</div>
+
+      <button class="confetti-btn" onclick="launchConfetti()">🎊 Celebrate Dad!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<script src="script.js"></script>
+</body>
+</html>
