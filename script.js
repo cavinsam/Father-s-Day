@@ -4,6 +4,14 @@
 
 const STORAGE_KEY = 'fathersday_photos';
 
+const SUPABASE_URL = "https://zoolqvhdxbtufriigeux.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpvb2xxdmhkeGJ0dWZyaWlnZXV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3NjM1MTIsImV4cCI6MjA5NzMzOTUxMn0.n5h2ttvRPSobf_FoLch_UvJTxKe9a2mF4ecSWXPeuAc";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 /* ── Page Router ── */
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -21,6 +29,8 @@ function showPage(id) {
   if (id === 'letter')   initFadeIns();
   if (id === 'timeline') initTimeline();
 }
+
+window.showPage = showPage;
 
 /* ── Floating Hearts (Hero) ── */
 const emojis = ['❤️', '🧡', '💛', '🤍', '✨', '⭐', '💖', '🫶'];
@@ -41,35 +51,66 @@ function initHearts() {
 }
 
 /* ── Storage Helpers ── */
-function loadPhotos() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = JSON.parse(raw) || {};
-    console.debug('loadPhotos -> keys:', Object.keys(parsed));
-    return parsed;
-  } catch (err) {
-    console.error('Failed to parse stored photos', err);
+async function loadPhotos() {
+  const { data, error } = await supabaseClient.storage
+    .from('memories')
+    .list('', {
+      sortBy: { column: 'created_at', order: 'asc' }
+    });
+
+  if (error) {
+    console.error(error);
     return {};
   }
+
+  const photos = {};
+
+  data.forEach((file, index) => {
+    const { data: publicData } = supabaseClient.storage
+      .from('memories')
+      .getPublicUrl(file.name);
+
+    photos[index] = publicData.publicUrl;
+  });
+
+  return photos;
 }
 
-function savePhoto(index, base64) {
-  const data = loadPhotos();
-  data[index] = base64;
+async function savePhoto(index, file) {
+  const fileName = `${Date.now()}-${index}-${file.name}`;
 
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    console.debug('savePhoto -> saved index', index, 'size', (base64.length / 1024).toFixed(1) + 'KB');
-  } catch (e) {
-    alert('Storage full or error saving photo. Try a smaller image.');
-    console.error('savePhoto error:', e);
+  const { error } = await supabaseClient.storage
+    .from('memories')
+    .upload(fileName, file);
+
+  if (error) {
+    console.error(error);
+    alert('Upload failed');
+    return null;
   }
+
+  const { data } = supabaseClient.storage
+    .from('memories')
+    .getPublicUrl(fileName);
+
+  return data.publicUrl;
 }
 
-function clearPhoto(index) {
-  const data = loadPhotos();
-  delete data[index];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+async function clearPhoto(index) {
+  const saved = await loadPhotos();
+  const imageUrl = saved[index];
+
+  if (!imageUrl) return;
+
+  const fileName = imageUrl.split('/').pop();
+
+  const { error } = await supabaseClient.storage
+    .from('memories')
+    .remove([fileName]);
+
+  if (error) {
+    console.error(error);
+  }
 }
 
 /* ── Photo Grid ── */
@@ -86,20 +127,20 @@ function makeFileInput(index, slot) {
   const input = document.createElement('input');
   input.type = 'file';
   input.accept = 'image/*';
-  input.style.cssText = 'position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:5;';
-  input.addEventListener('change', function () {
+  input.style.cssText =
+    'position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:5;';
+
+  input.addEventListener('change', async function () {
     const file = this.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      // compress image to avoid hitting storage quota for very large images
-      compressImage(e.target.result, 1200, 0.85, function (compressedDataUrl) {
-        savePhoto(index, compressedDataUrl);
-        buildSlot(slot, index, compressedDataUrl);
-      });
-    };
-    reader.readAsDataURL(file);
+
+    const imageUrl = await savePhoto(index, file);
+
+    if (imageUrl) {
+      buildSlot(slot, index, imageUrl);
+    }
   });
+
   return input;
 }
 
@@ -180,11 +221,11 @@ function buildEmpty(slot, index) {
   slot.appendChild(makeFileInput(index, slot));
 }
 
-function initPhotoGrid() {
+async function initPhotoGrid() {
   const grid = document.getElementById('photoGrid');
   if (!grid || grid.children.length > 0) return;
 
-  const saved = loadPhotos();
+  const saved = await loadPhotos();
 
   for (let i = 0; i < 6; i++) {
     const wrapper = document.createElement('div');
@@ -298,6 +339,8 @@ function launchConfetti() {
     setTimeout(() => piece.remove(), 5000);
   }
 }
+
+window.launchConfetti = launchConfetti;
 
 /* ── Init on load ── */
 document.addEventListener('DOMContentLoaded', () => {
